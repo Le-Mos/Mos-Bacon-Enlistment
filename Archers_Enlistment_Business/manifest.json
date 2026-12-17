@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Mos' Bacon Enlistment",
+  "description": "Plan your DLSU classes, see open sections and teachers, and fill them in Archer’s Hub.",
+  "version": "0.6.1",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "host_permissions": ["https://archershub.dlsu.edu.ph/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Mos' Bacon Enlistment", "default_icon": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon.png" }, "default_popup": "popup.html" },
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon.png" },
+  "content_scripts": [{
+    "matches": ["https://archershub.dlsu.edu.ph/Enlistment_V2/*"],
+    "js": ["shared.js", "portal.js", "content.js"],
+    "run_at": "document_idle"
+  }, {
+    "matches": ["https://archershub.dlsu.edu.ph/CourseFinder/*"],
+    "js": ["finder.js", "finder-content.js"],
+    "run_at": "document_idle"
+  }]
+}

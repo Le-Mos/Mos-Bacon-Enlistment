@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mos' Bacon Enlistment</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="app.css">
+  <script src="shared.js" defer></script>
+  <script src="seats.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <div class="brand">
+        <img src="icon.png" alt="" width="40" height="40">
+        <div><span>Welcome to</span><h1>Mos' Bacon Enlistment</h1></div>
+      </div>
+      <button type="button" id="open" class="ghost">Open Archer’s Hub ↗</button>
+    </header>
+    <div class="bacon" aria-hidden="true"></div>
+    <div class="chips" aria-live="polite">
+      <span class="chip" id="chip-courses"><i></i><b>0 classes</b></span>
+      <span class="chip" id="chip-overlap"><i></i><b>No overlaps</b></span>
+      <span class="chip" id="chip-refresh"><i></i><b>Not refreshed</b></span>
+    </div>
+
+    <main class="content">
+      <!-- Fill -->
+      <section class="card fill-card">
+        <button type="button" id="fill" class="fill-big">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+          <span>Fill now</span>
+        </button>
+        <p class="hint">Open Course Selection in Archer’s Hub, then press Fill now. It picks your sections but never submits. Click Final Submit in Archer’s Hub yourself.</p>
+        <div class="status-row">
+          <p id="status" class="status-text" role="status">Ready.</p>
+          <button type="button" id="clear" class="outline" hidden>Clear results</button>
+        </div>
+        <ul id="results" class="results"></ul>
+        <div id="got-schedule" class="got-schedule" hidden>
+          <div class="card-head">
+            <h2>My schedule</h2>
+            <button type="button" id="got-get" class="gold">Get my schedule</button>
+          </div>
+          <p id="got-note" class="hint" role="status">Shows the classes marked Got it. Open Course Finder with your campus and term chosen, then click Get my schedule.</p>
+          <div id="got-calendar" class="calendar-wrap"></div>
+          <ul id="got-list" class="got-list"></ul>
+        </div>
+      </section>
+
+      <!-- Step 1 -->
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">1</span> Your classes</h2>
+          <span class="hint">Type a course code. The first section is the one on your calendar.</span>
+        </div>
+        <div id="rows" class="rows"></div>
+        <button type="button" id="add" class="plain">+ Add class</button>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">2</span> Pick sections</h2>
+          <div class="head-buttons">
+            <button type="button" id="finder-open" class="brown">Open Course Finder ↗</button>
+            <button type="button" id="refresh" class="gold">Refresh from Course Finder</button>
+          </div>
+        </div>
+        <p id="refresh-status" class="hint" role="status">Open Course Finder, choose your campus and term, then click Refresh to see sections, teachers, times and seats.</p>
+        <div class="toggle-row">
+          <span>Show full sections</span>
+          <label class="switch"><input type="checkbox" id="show-full"><span></span></label>
+        </div>
+        <div id="picker" class="picker"></div>
+      </section>
+
+      <!-- Calendar -->
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">3</span> Weekly schedule</h2>
+          <span class="hint">Overlapping sections can’t be added.</span>
+        </div>
+        <div id="calendar" class="calendar-wrap"></div>
+      </section>
+
+      <!-- Extra classes -->
+      <details class="card extra" id="extra">
+        <summary><h2>Add more classes later</h2><span class="hint">Separate list with its own fill button. It never changes Your classes.</span></summary>
+        <div id="extra-rows" class="rows"></div>
+        <button type="button" id="extra-add" class="plain">+ Add extra class</button>
+        <button type="button" id="extra-fill" class="fill-big small">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+          <span>Fill extra classes</span>
+        </button>
+        <div class="status-row">
+          <p id="extra-status" class="status-text" role="status"></p>
+          <button type="button" id="extra-clear" class="outline" hidden>Clear results</button>
+        </div>
+        <ul id="extra-results" class="results"></ul>
+      </details>
+    </main>
+    <footer class="version">v0.6.1</footer>
+  </div>
+</body>
+</html>

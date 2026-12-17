@@ -1,0 +1,13 @@
+MOS' BACON ENLISTMENT
+
+SETUP
+1. Chrome -> chrome://extensions -> turn on Developer mode.
+2. Remove any older Archer's Enlistment, then Load unpacked -> this folder.
+
+USE (one page, top to bottom)
+1. Your classes: type course codes.
+2. Pick sections: Open Course Finder, choose campus + term, come back,
+   click Refresh. Click + Add on a section. Overlapping sections are blocked.
+3. Weekly schedule: check your week.
+4. Fill now: with Course Selection open in Archer's Hub. Then Final Submit
+   in the portal yourself.
